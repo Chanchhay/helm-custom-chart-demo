@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patient-frontend
+  namespace: patient-mgmt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: patient-frontend
+  template:
+    metadata:
+      labels:
+        app: patient-frontend
+    spec:
+      containers:
+        - name: patient-frontend
+          image: chanchhay/pms-frontend-for-microservice:latest-v5
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: patient-frontend
+  namespace: patient-mgmt
+spec:
+  selector:
+    app: patient-frontend
+  ports:
+    - port: 80
+      targetPort: 80
