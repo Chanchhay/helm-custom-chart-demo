@@ -1,0 +1,35 @@
+appName:
+  app: nginx-production
+replicas: 10
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: node-type
+              operator: In
+              values:
+                - worker
+container:
+  name: nginx-cont
+  image: nginx:1.22.1
+  port: 80
+  env:
+    - name: POSTGRES_USER
+      value: postgres-prod
+    - name: POSTGRES_PASSWORD
+      value: postgres_123
+    - name: POSTGRES_DATABASE
+      value: prod_db
+  volumeMounts:
+  - name: my-prod-vol
+    mountPath: /app/src/main/resources/images
+  volumes: 
+  - name: my-prod-vol
+    persistentVolumeClaim:
+      claimName: spring-nfs-pvc-external
+
+ingress:
+  enabled: true
+  className: traefik
+  host: traefik.example.com

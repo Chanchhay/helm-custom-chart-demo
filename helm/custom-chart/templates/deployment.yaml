@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.appName.app }}-dpl
+spec:
+  replicas: {{ .Values.replicas }}
+  {{- include "dpl-selector" . }}
+    spec:
+      affinity: {{- toYaml .Values.affinity | nindent 7  }}
+
+    {{- with .Values.container }}
+      containers:
+      - name: {{ .name }}
+        image: {{ .image }}
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        {{- if .env }}
+        env: 
+        {{- range .env }}
+          - name: {{ .name }}
+            value: {{ .value }}
+        {{- end }}
+        {{- end }}
+        ports:
+        - containerPort: {{ .port }}
+    {{- end }}

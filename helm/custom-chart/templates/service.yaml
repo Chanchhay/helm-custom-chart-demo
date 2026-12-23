@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+
+{{- with .Values.appName }}
+metadata:
+  name: {{ .app}}-svc
+spec:
+  selector:
+    app: {{ .app }}
+{{- end }}
+  ports:
+  - port: {{ .Values.container.port }}
+    targetPort: {{ .Values.container.port }}

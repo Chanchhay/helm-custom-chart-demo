@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: headlamp-ingress
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: headlamp-ingress
+spec:
+  rules:
+  - host: headlamp.kagea.site
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: my-headlamp
+            port:
+              number: 80
+
